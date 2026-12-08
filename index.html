@@ -1,9 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>香港六人行</title>
+<meta name="claude:search" content="六個人 12 月香港三天兩夜的旅遊行程網站，日系繪本風插圖。上方切換日期看每日時間軸，每一站可展開搭車方式、港鐵出口與電梯位置，另有航班卡片、出發倒數、可打勾的出發前清單和住宿資訊。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
 /* 版面：手機單欄繪本冊，每一區是一張粗框圓角的「頁」，插圖平塗、只用淺色底 */
 :root{
   --paper:#FFFCF6;      /* 和紙白 */
@@ -113,7 +123,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:62px;top:10px;bottom:10px;border-left:3px dashed var(--ink)}
-.tl li{display:grid;grid-template-columns:52px 22px minmax(0,1fr);gap:0 10px;align-items:start;padding-bottom:14px}
+.tl > li{display:grid;grid-template-columns:52px 22px minmax(0,1fr);gap:0 10px;align-items:start;padding-bottom:14px}
 .tl .time{font-size:15px;text-align:right;padding-top:12px;font-variant-numeric:tabular-nums;line-height:1.2}
 .tl .dot{width:22px;height:22px;margin-top:12px;border:var(--line) solid var(--ink);border-radius:50%;background:var(--paper);position:relative;z-index:1}
 .tl li.must .dot{background:var(--coral)}
@@ -125,6 +135,23 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tg{font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;line-height:1.7;display:inline-flex;align-items:center;gap:4px}
 .tg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.route{border-top:2px dashed var(--ink);padding-top:8px;margin-top:2px}
+.route summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:1px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--mizu)}
+.route summary::-webkit-details-marker{display:none}
+.route summary::after{content:"＋";font-size:13px}
+.route[open] summary::after{content:"－"}
+.route ol{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.65}
+.route li{padding-left:2px}
+.lift{display:inline-block;font-size:12px;line-height:1.5;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.wx{margin-top:8px;background:var(--paper-2);border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.wx-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.wx-top svg{width:22px;height:22px;flex:none}
+.wx-t{font-weight:400;font-size:18px;font-variant-numeric:tabular-nums}
+.wx-r{font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;line-height:1.7}
+.wx-r.low{background:var(--green)} .wx-r.mid{background:var(--yellow)} .wx-r.high{background:var(--coral)}
+.wx-tip{font-size:13px;color:var(--ink-soft)}
+.wx p{font-size:14px;color:var(--ink-soft)}
+.route-tip{font-size:14px;background:var(--yellow-soft);border:2px solid var(--ink);border-radius:var(--r-sm);padding:8px 12px}
 .tg.coral{background:var(--coral)} .tg.yellow{background:var(--yellow)} .tg.mizu{background:var(--mizu)} .tg.green{background:var(--green)} .tg.white{background:var(--white)}
 
 /* ---------- 待辦清單 ---------- */
@@ -192,9 +219,11 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 @media (min-width:600px){
   .flights{grid-template-columns:1fr 1fr}
   .tl::before{left:72px}
-  .tl li{grid-template-columns:62px 22px minmax(0,1fr)}
+  .tl > li{grid-template-columns:62px 22px minmax(0,1fr)}
 }
 </style>
+</head>
+<body>
 
 <header class="nav">
   <div class="nav-in">
@@ -205,6 +234,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
     <nav class="nav-links" aria-label="頁面選單">
       <a href="#flights">航班</a>
       <a href="#days">行程</a>
+      <a href="#disney">地圖</a>
       <a href="#todo">清單</a>
       <a href="#stay">住宿</a>
     </nav>
@@ -285,12 +315,12 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 
     <p class="eyebrow">2026.12.11（五）– 12.13（日）・三天兩夜</p>
     <h1 id="hero-title">香港<span class="hl">六人行</span></h1>
-    <p class="lede">三對情侶的冬天小旅行：維港、太平山頂、迪士尼一整天，最後兩盒蛋撻帶回台灣。</p>
+    <p class="lede">三對情侶的冬天小旅行：慢慢逛中環、迪士尼一整天、飲早茶，最後兩盒蛋撻帶回台灣。</p>
     <div class="chips">
       <span class="chip">6 人・3 間房</span>
       <span class="chip">長榮 BR891 / BR872</span>
       <span class="chip">住佐敦 Hotel Stage</span>
-      <span class="chip">12 月均溫約 15–21°C</span>
+      <span class="chip">預報 16–23°C・第一天可能下雨</span>
     </div>
 
     <div class="card count" aria-live="polite">
@@ -344,6 +374,95 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
   </section>
 
   <!-- 待辦清單 -->
+  <!-- 迪士尼地圖 -->
+  <section id="disney" aria-labelledby="dl-title">
+    <style>
+      .dl-map{overflow:hidden}
+      .dl-map svg{display:block;width:100%;height:auto;background:var(--paper-2)}
+      .dl-map svg text{font-family:var(--font)}
+      .dl-cap{padding:10px 14px 12px;border-top:var(--line) solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;align-items:center}
+      .dl-cap i{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;vertical-align:-3px;margin-right:4px}
+      .dl-cap .c1{background:var(--coral)} .dl-cap .c2{background:var(--yellow);border-radius:4px}
+      .dl-sub{font-size:18px;margin:18px 0 8px}
+      .rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+      .rank li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--white);border:var(--line) solid var(--ink);border-radius:var(--r-md);padding:10px 12px}
+      .rank .n{width:34px;height:34px;border:var(--line) solid var(--ink);border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+      .rank h4{margin:0;font-weight:400;font-size:16px;line-height:1.4}
+      .rank .meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+      .rank p{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.6}
+      .pill{font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 8px;line-height:1.7;background:var(--paper)}
+      .pill.hot{background:var(--coral)} .pill.mid{background:var(--yellow)} .pill.low{background:var(--green)}
+      .shops{display:flex;flex-direction:column;gap:10px}
+      .land{background:var(--white);border:var(--line) solid var(--ink);border-radius:var(--r-md);padding:10px 12px}
+      .land h4{margin:0 0 4px;font-weight:400;font-size:16px;display:flex;align-items:center;gap:8px}
+      .land h4 b{font-weight:400;font-size:12px;border:2px solid var(--ink);border-radius:8px;padding:0 6px;background:var(--yellow)}
+      .land .chk span{font-size:14px}
+      .note-q{font-size:12px;color:var(--ink-soft)}
+    </style>
+    <div class="sec-head">
+      <span class="blob" style="background:var(--coral)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5 L8 3 L12 5 L17 3 V15 L12 17 L8 15 L3 17Z M8 3 V15 M12 5 V17" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <h2 id="dl-title">迪士尼地圖</h2>
+    </div>
+    <p class="sub" style="margin-bottom:10px">示意圖，方向跟官方園區地圖一樣（入口在下方），距離不照比例。紅色數字是建議的遊玩順序，黃色袋子是該區的商店數量。</p>
+
+    <div class="card dl-map">
+      <svg viewBox="0 0 400 470" role="img" aria-label="香港迪士尼樂園示意地圖：入口在下方，美國小鎮大街往上到中央城堡，右邊明日世界，左邊探險世界，城堡後方幻想世界，再往上是魔雪奇緣世界，最左邊由上到下是反斗奇兵大本營、灰熊山谷、迷離莊園">
+        <!-- 鐵路虛線 -->
+        <rect x="104" y="116" width="292" height="300" rx="40" fill="none" stroke="#3E3A39" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>
+        <!-- 外圍三區 -->
+        <rect x="8" y="18" width="92" height="118" rx="18" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+        <text x="54" y="42" text-anchor="middle" font-size="12" fill="#3E3A39">反斗奇兵</text><text x="54" y="57" text-anchor="middle" font-size="12" fill="#3E3A39">大本營</text>
+        <rect x="8" y="144" width="92" height="88" rx="18" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+        <text x="54" y="168" text-anchor="middle" font-size="12" fill="#3E3A39">灰熊山谷</text>
+        <rect x="8" y="240" width="92" height="120" rx="18" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+        <text x="54" y="264" text-anchor="middle" font-size="12" fill="#3E3A39">迷離莊園</text>
+        <!-- 魔雪奇緣世界 -->
+        <rect x="108" y="18" width="200" height="92" rx="22" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+        <text x="150" y="42" text-anchor="middle" font-size="12" fill="#3E3A39">魔雪奇緣世界</text>
+        <path d="M250 96 l14 -26 l14 26z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- 幻想世界 -->
+        <rect x="190" y="124" width="96" height="122" rx="22" fill="#FBE8B4" stroke="#3E3A39" stroke-width="3"/>
+        <text x="238" y="146" text-anchor="middle" font-size="12" fill="#3E3A39">幻想世界</text>
+        <!-- 探險世界 -->
+        <rect x="108" y="190" width="98" height="200" rx="22" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+        <text x="157" y="214" text-anchor="middle" font-size="12" fill="#3E3A39">探險世界</text>
+        <ellipse cx="157" cy="300" rx="34" ry="52" fill="none" stroke="#A8D3E6" stroke-width="10"/>
+        <ellipse cx="157" cy="300" rx="34" ry="52" fill="none" stroke="#3E3A39" stroke-width="1.5" opacity=".5"/>
+        <!-- 明日世界 -->
+        <rect x="292" y="190" width="100" height="200" rx="22" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+        <text x="342" y="214" text-anchor="middle" font-size="12" fill="#3E3A39">明日世界</text>
+        <!-- 中央廣場與城堡 -->
+        <circle cx="250" cy="296" r="38" fill="#FFFFFF" stroke="#3E3A39" stroke-width="3"/>
+        <g stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="236" y="266" width="28" height="22" fill="#F2A497"/>
+          <path d="M232 268 l6 -14 l6 14z M256 268 l6 -14 l6 14z M244 266 l6 -18 l6 18z" fill="#A8D3E6"/>
+        </g>
+        <text x="250" y="310" text-anchor="middle" font-size="11" fill="#3E3A39">城堡</text>
+        <text x="250" y="324" text-anchor="middle" font-size="10" fill="#6E6764">夜間匯演</text>
+        <!-- 美國小鎮大街 -->
+        <rect x="226" y="336" width="48" height="96" rx="10" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+        <text x="250" y="372" text-anchor="middle" font-size="11" fill="#3E3A39">美國</text><text x="250" y="386" text-anchor="middle" font-size="11" fill="#3E3A39">小鎮</text><text x="250" y="400" text-anchor="middle" font-size="11" fill="#3E3A39">大街</text>
+        <path d="M232 450 h36" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+        <text x="250" y="466" text-anchor="middle" font-size="12" fill="#3E3A39">入口・迪士尼站</text>
+        <!-- 走路路線 -->
+        <path d="M250 336 V312 M250 258 V246 L230 180 L200 110 M214 150 L292 196 M200 200 L157 240 M130 300 L100 300 M250 296 L292 296" fill="none" stroke="#3E3A39" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".6"/>
+        <!-- 設施編號 -->
+        <g id="dl-pins"></g>
+        <!-- 商店袋子 -->
+        <g id="dl-bags"></g>
+      </svg>
+      <div class="dl-cap"><span><i class="c1"></i>想玩的設施（數字＝建議順序）</span><span><i class="c2"></i>商店數量</span><span>虛線框＝園區鐵路（停駛中）</span></div>
+    </div>
+
+    <h3 class="dl-sub">7 個設施：熱門程度與順序</h3>
+    <ol class="rank" id="dl-rank"></ol>
+    <p class="sub" style="margin-top:8px">週六加上聖誕檔期人會比較多，現場以官方 App 的即時排隊時間為準，看到短的就先去。想省排隊可以加買「迪士尼尊享卡」，例如包含迷離大宅、鐵甲奇俠、小小世界的組合。</p>
+
+    <h3 class="dl-sub">園區所有商店（27 間）</h3>
+    <p class="sub" style="margin-bottom:8px">依區域排好，逛過可以打勾。大件的東西建議最後在美國小鎮大街買，散場後商店還會開一陣子，不用提一整天。</p>
+    <div class="shops" id="dl-shops"></div>
+  </section>
+
   <section id="todo" aria-labelledby="todo-title">
     <div class="sec-head">
       <span class="blob" style="background:var(--green)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 l4 4 l8 -9" fill="none" stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -401,9 +520,9 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
         </dl>
         <div class="btns">
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Stage+1+Chi+Wo+Street+Jordan+Hong+Kong" target="_blank" rel="noopener">開 Google 地圖</a>
-          <button class="btn alt" type="button" id="copy-addr">複製地址給的士司機</button>
+          <button class="btn alt" type="button" id="copy-addr">複製地址給計程車司機</button>
         </div>
-        <p class="tip" id="copy-msg">搭的士時給司機看中文地址「佐敦志和街 1 號 Hotel Stage」最快。</p>
+        <p class="tip" id="copy-msg">搭計程車時給司機看中文地址「佐敦志和街 1 號 Hotel Stage」最快。</p>
       </div>
     </article>
   </section>
@@ -437,7 +556,7 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
   /* ---------- 交通標籤 ---------- */
   var MODE = {
     air:['飛機','white'], bus:['機場巴士','yellow'], aex:['機場快線','mizu'], mtr:['港鐵','mizu'],
-    ferry:['天星小輪','green'], peak:['山頂纜車','coral'], taxi:['的士','yellow'], walk:['步行','green']
+    tram:['叮叮電車','coral'], peak:['山頂纜車','coral'], taxi:['計程車','yellow'], walk:['步行','green']
   };
 
   /* ---------- 每日插圖 ---------- */
@@ -497,53 +616,99 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 
   /* ---------- 行程資料 ---------- */
   var DAYS = [
-    { tab:'12/11', dow:'週五・Day 1', title:'抵港・維港初見面', art:'tram',
-      note:'早班機抵港，先寄放行李。下午過海到上環、中環，逛兆成行和中環街市，傍晚上太平山頂看日落和夜景。兆成行週日公休，只能排今天。',
+    { tab:'12/11', dow:'週五・Day 1', title:'抵港・慢慢逛中環', art:'tram',
+      w:{t:'16–19°C', r:'中', c:'mid', s:'多雲，有幾陣雨，早上雨比較密。天氣清涼，晚上在 Bar Leone 門口排隊會冷。', tip:'帶傘、穿外套'},
+      note:'第一天輕鬆走。下午逛兆成行和中環街市，傍晚順路走到 Bar Leone 喝一杯，吃完晚餐就回飯店。兆成行週日公休，只能排今天。',
       items:[
-        {t:'05:00', h:'桃園機場第二航廈集合', p:'長榮櫃檯報到、託運行李。早班機前一晚先把證件和行李整理好。'},
-        {t:'07:00', h:'BR891 桃園 → 香港', p:'飛行約 1 小時 50 分，08:50 抵達香港機場一航廈。', m:['air']},
-        {t:'09:30', h:'入境、領行李', p:'準備好八達通（實體卡，或手機錢包加八達通），之後搭車、便利店都能用。'},
-        {t:'10:00', h:'機場 → 佐敦', p:'A21 機場巴士直達佐敦一帶，約 60 分鐘。想快一點就搭機場快線到九龍站（約 21 分），再分兩台的士到飯店。', m:['bus','aex','taxi']},
-        {t:'11:15', h:'Hotel Stage 寄放行李', p:'入住時間是 15:00，先寄放行李輕裝出門。', m:['walk']},
-        {t:'11:45', h:'午餐：澳洲牛奶公司', p:'佐敦白加士街的老字號茶餐廳，招牌炒蛋多士、燉奶。翻桌快、常要併桌，6 個人可能分兩桌坐。', m:['walk']},
-        {t:'13:00', h:'尖沙咀散步', p:'1881 Heritage、尖沙咀鐘樓、星光大道一路拍到海邊。佐敦到尖沙咀港鐵一站，走路約 15 分。', m:['mtr','walk']},
-        {t:'14:00', h:'天星小輪過海到中環', p:'尖沙咀碼頭到中環碼頭約 10 分鐘，坐上層看維港兩岸。', m:['ferry']},
-        {t:'14:30', h:'兆成行（上環）', p:'上環蘇杭街 130A 號，從中環碼頭走路約 15 分鐘。60 年老店，招牌是仿五星飯店香氣的香薰油。營業到 17:30，週日公休。香薰油是液體，要放託運行李，或每瓶 100ml 以下放隨身。', m:['walk'], must:true},
-        {t:'15:15', h:'逛中環街市', p:'德輔道中和皇后大道中之間的老街市活化，三層樓有本地小店、手信和小吃，從兆成行走路約 10 分鐘。', m:['walk'], must:true},
-        {t:'16:00', h:'Bakehouse 中環店先試吃', p:'從中環街市搭半山手扶梯上到士丹頓街 5 號（蘇豪區），約 5 分鐘。招牌酸種蛋撻先吃一顆，最後一天再買回台灣。', m:['walk'], must:true},
-        {t:'16:45', h:'山頂纜車上太平山頂', p:'從蘇豪走到花園道纜車總站約 15 分鐘，或分兩台的士。週五傍晚也要排隊，建議先網路買票。12 月日落約 17:40。', m:['walk','taxi','peak'], must:true},
-        {t:'17:40', h:'山頂看日落和維港夜景', p:'凌霄閣摩天台，或旁邊免費的獅子亭觀景台。三對情侶合照的好地方。'},
-        {t:'19:30', h:'下山回中環吃晚餐', p:'九記牛腩、沾仔記雲吞麵都在中環上環一帶。九記週日休息，今天週五剛好可以去。', m:['peak','walk']},
-        {t:'21:00', h:'回飯店 Check-in', p:'港鐵荃灣線中環到佐敦約 10 分鐘。還有力氣就去廟街夜市，離飯店走路約 3 分鐘。', m:['mtr','walk']}
+        {t:'05:00', h:'桃園機場第二航廈集合', p:'長榮櫃檯報到、託運行李。前一晚先把證件和行李整理好。'},
+        {t:'07:00', h:'BR891 桃園 → 香港', p:'飛行約 1 小時 50 分，08:50 抵達香港機場一號客運大樓。入境後準備好八達通，之後搭車、便利店都能用。', m:['air'],
+          r:['下飛機後跟「抵港 Arrivals」指示走。停在較遠的閘口時，要先下到 3 樓搭旅客捷運列車，再上 5 樓辦入境',
+             '入境、領行李、過海關後，就到抵港大堂']},
+        {t:'10:00', h:'機場 → 佐敦，寄放行李', p:'搭機場巴士直達飯店附近，約 50–60 分鐘。入住是 15:00，先把行李寄在 Hotel Stage 櫃檯。', m:['bus','taxi'],
+          r:['在抵港大堂跟著「巴士 Bus」指示，走到地面運輸中心巴士總站，約 7 分鐘',
+             '首選城巴 A22（往藍田站）：在「志和街」站下車，報站會唸到「登臺酒店」，下車就在飯店那條街口',
+             '也可以搭城巴 A21（往紅磡站）：在彌敦道的「彌敦酒店」站下車，走 2–3 分鐘到志和街 1 號',
+             '車資每人約 HK$33–40，上車刷八達通；大行李放下層的行李架',
+             '不想搬行李上巴士：分兩台計程車直接到飯店門口，約 45 分鐘、每台約 HK$300']},
+        {t:'12:00', h:'午餐：澳洲牛奶公司', p:'佐敦白加士街的老字號茶餐廳，招牌炒蛋多士、燉奶。6 個人可能要分兩桌坐。', m:['walk'],
+          r:['從飯店走路約 5 分鐘到白加士街 47 號，Google 地圖搜「澳洲牛奶公司」']},
+        {t:'13:30', h:'港鐵到上環', p:'從佐敦搭港鐵過海到上環，約 20 分鐘，中途在中環轉一次車。', m:['mtr','walk'],
+          r:['電梯：佐敦站 B2 出口進站，往佐敦道這一側有升降機',
+             '搭荃灣綫往「中環」方向，3 站到終點中環站',
+             '在中環站跟著「港島綫」指示轉車，搭往「堅尼地城」方向，1 站到上環站',
+             '從 A2 出口（永樂街）出站']},
+        {t:'14:00', h:'兆成行（上環）', p:'上環蘇杭街 130A 號，60 年老店，招牌是仿五星飯店香氣的香薰油。營業到 17:30。香薰油是液體，放託運行李，或每瓶 100ml 以下放隨身。', m:['walk'], must:true,
+          r:['上環站 A2 出口出站後，走約 5 分鐘到蘇杭街',
+             'Google 地圖搜「兆成行」或「蘇杭街 130A」']},
+        {t:'15:00', h:'逛中環街市', p:'老街市活化的三層樓商場，有本地小店、手信和小吃，逛累了可以坐下喝杯東西。', m:['walk','tram'], must:true,
+          r:['沿德輔道中往東（中環方向）走約 10–15 分鐘',
+             '想體驗叮叮：在德輔道中的電車站搭往東的電車（往北角、筲箕灣、跑馬地都可以），坐到中環街市附近下車。從後門上車、前門下車，下車時刷八達通，車資約 HK$3']},
+        {t:'17:00', h:'Bar Leone 喝一杯', p:'中環必列者士街 11–15 號地舖（Bridges Street）。亞洲、世界 50 大酒吧第一名，17:00 開門。不接受訂位，只能現場排隊，熱門晚上要等 1–2 小時，所以開門就到。店很小，6 個人可能要分開坐。推薦 Olive Oil Sour、Yuzu Negroni。', m:['walk'], must:true,
+          r:['從中環街市 2 樓接上「中環至半山自動扶梯」，這個時段是往上開，不用爬坡',
+             '在「士丹頓街」下扶梯，往西走約 5–10 分鐘到必列者士街，路上有上坡和小巷',
+             'Google 地圖搜「Bar Leone」導航最準；從上環站 A2 出口走過來約 9 分鐘']},
+        {t:'18:45', h:'上環、中環附近晚餐', p:'酒吧附近隨意吃，不用再趕路。', m:['walk']},
+        {t:'20:00', h:'回飯店 Check-in、休息', p:'喝過酒、走了一天，搭計程車最輕鬆。', m:['taxi','mtr'],
+          r:['計程車：分兩台紅色計程車，給司機看「佐敦志和街 1 號 登臺酒店」，過海約 20 分鐘',
+             '港鐵：往下坡走到中環站（約 15 分鐘），搭荃灣綫往「荃灣」方向，3 站到佐敦站',
+             '電梯：佐敦站 B2 出口有升降機上佐敦道，出站走 3 分鐘到飯店']}
       ]},
     { tab:'12/12', dow:'週六・Day 2', title:'香港迪士尼一整天', art:'castle',
-      note:'週六人多，開園前就到。聖誕季期間有限定布置和表演，排隊時間、節目時刻隨時看官方 App。',
+      w:{t:'18–22°C', r:'低', c:'low', s:'大致多雲，可能有一兩陣雨，早上稍涼，白天部分時間放晴。', tip:'折疊傘放包包就好'},
+      note:'照「迪士尼地圖」上的 1–7 號順序玩：先衝最熱門的魔雪，再繞幻想世界、左邊的探險世界和迷離莊園，傍晚到右邊明日世界，最後在城堡前看匯演。已買提早入園：正式開園一般約 10:30，提早入園最多早 1 小時（約 09:30），實際時間以門票和官方 App 為準。',
       items:[
-        {t:'08:00', h:'茶餐廳早餐', p:'飯店附近吃快一點，或買麵包帶著走。'},
-        {t:'08:40', h:'港鐵前往迪士尼', p:'佐敦 →（荃灣線）荔景 →（東涌線）欣澳 →（迪士尼線）迪士尼站，約 50 分鐘。', m:['mtr']},
-        {t:'09:30', h:'園外排隊等開園', p:'門票和入園預約先在手機準備好，開官方 App 看今天的開園時間和表演時刻表。', m:['walk']},
-        {t:'10:00', h:'開園衝熱門設施', p:'先排人潮最多的：魔雪奇緣世界、灰熊山極速礦車、鐵甲奇俠飛行之旅，再去反斗奇兵大本營。', must:true},
-        {t:'12:30', h:'園內午餐', p:'11:30 前或 13:30 後去吃比較不用排。'},
-        {t:'14:00', h:'聖誕布置拍照、看巡遊', p:'美國小鎮大街一帶最熱鬧，巡遊前 20–30 分鐘先卡位。三對輪流幫彼此拍。'},
-        {t:'15:30', h:'分組自由玩', p:'想玩刺激的、想逛紀念品的可以分開，先約好集合點和時間。'},
-        {t:'18:00', h:'晚餐', p:'夜間表演前吃完，留時間去找觀賞位置。'},
-        {t:'約20:00', h:'城堡夜間匯演', p:'煙火、投影和無人機。實際節目和開演時間以 App 公告為準，提前 30–40 分鐘到城堡前。', must:true},
-        {t:'21:00', h:'港鐵回佐敦', p:'散場人潮多，迪士尼站可能要等一兩班車，回到佐敦約 50 分鐘。', m:['mtr']},
-        {t:'22:00', h:'回飯店休息', p:'明天早上要排蛋撻，早點睡。'}
+        {t:'07:30', h:'港鐵前往迪士尼', p:'有提早入園，要早點出門，08:30 到樂園門口排隊。順路買早餐帶著走。全程約 50 分鐘，轉兩次車，都是在月台上轉。', m:['mtr'],
+          r:['電梯：佐敦站 B2 出口進站',
+             '搭荃灣綫往「荃灣」方向，坐 8 站到荔景站（約 15 分鐘）',
+             '荔景站下車，跟著「東涌綫 往東涌」指示，通常走到月台對面就能轉車，坐 2 站到欣澳站',
+             '欣澳站下車，走到同一個月台的另一邊，轉迪士尼綫（窗戶是米奇造型的列車），1 站到迪士尼站',
+             '出站後一路平地，走約 5 分鐘到樂園入口']},
+        {t:'08:30', h:'樂園門口排隊、過安檢', p:'門票、入園預約和提早入園證先存在手機。提早入園的人有專用排隊位置，跟現場人員確認。開官方 App 看當天開園時間和節目表。'},
+        {t:'約09:30', h:'① 魔雪奇幻之旅', p:'提早入園一進門就直走過城堡，往幻想世界後方走到魔雪奇緣世界。全園排最久的設施，趁提早入園人少先玩，想再玩一次也可以。玩完順便看滴答精品店、極光糖果屋、冬日市集。', must:true},
+        {t:'10:30', h:'② 小熊維尼歷險之旅・③ 小小世界', p:'走回幻想世界，小小世界就在魔雪入口旁。維尼中午後人會變多，先玩維尼再玩小小世界。', must:true},
+        {t:'12:00', h:'午餐', p:'早起比較早餓，提早吃也避開人潮。吃完往城堡左邊的探險世界走。'},
+        {t:'13:15', h:'④ 森林河流之旅', p:'探險世界中間的河。順路逛布教授商店。', must:true},
+        {t:'14:30', h:'⑤ 迷離大宅', p:'探險世界再往外走就是迷離莊園。這時段很多人去看巡遊，排隊會變短。出口有迷離珍藏店，想逛的話旁邊的灰熊山谷、反斗奇兵大本營也有商店。', must:true},
+        {t:'16:30', h:'城堡前、聖誕布置拍照', p:'回到中央廣場拍照、看聖誕布置，順便休息。'},
+        {t:'17:00', h:'⑥ 蟻俠與黃蜂女・⑦ 鐵甲奇俠', p:'城堡右邊的明日世界，兩個都在同一區。順路逛史達科技旗艦店、科技館禮品店、太空驛站。', must:true},
+        {t:'18:30', h:'晚餐', p:'吃完提早到城堡前找位置。'},
+        {t:'約20:00', h:'城堡夜間匯演', p:'煙火、投影和無人機。開演時間以 App 公告為準，提前 30 分鐘到城堡前。', must:true},
+        {t:'散場後', h:'美國小鎮大街買伴手禮', p:'百貨店最大、最齊。大件的東西最後再買，不用提一整天。人潮散了再去搭港鐵。'},
+        {t:'21:30', h:'港鐵回佐敦休息', p:'回到佐敦約 50 分鐘。', m:['mtr'],
+          r:['迪士尼站搭迪士尼綫，1 站到欣澳站',
+             '欣澳站走站內天橋到另一個月台，搭東涌綫往「香港」方向，2 站到荔景站',
+             '荔景站在月台對面轉荃灣綫往「中環」方向，坐 8 站到佐敦站',
+             '電梯：佐敦站 B2 出口有升降機，出站走 3 分鐘到飯店']}
       ]},
-    { tab:'12/13', dow:'週日・Day 3', title:'蛋撻採購・回台灣', art:'tart',
-      note:'兩間店都在尖沙咀，相距步行約 5 分鐘。早上排 Hashtag B，下午買 Bakehouse，蛋撻當天帶上飛機最新鮮。',
+    { tab:'12/13', dow:'週日・Day 3', title:'飲茶・買蛋撻・回台灣', art:'tart',
+      w:{t:'19–23°C', r:'低', c:'low', s:'大致多雲，有幾陣雨，白天部分時間放晴，晚上轉涼。', tip:'排隊時備傘'},
+      note:'一早先退房寄行李，飲完茶直接從旺角搭港鐵到尖沙咀，不用再回飯店。接著買兩間蛋撻，其餘時間在尖沙咀慢慢逛，15:30 才回飯店拿行李。',
       items:[
-        {t:'07:45', h:'倫敦大酒樓飲早茶', p:'旺角彌敦道 612 號好望角大廈地舖，7:00 開門。佐敦搭荃灣線兩站到旺角站。老式大廳好拿 6 人圓桌，推車點心早上最齊。週日本地人多，早點到。不吃海鮮的人注意燒賣、鴨腳扎、蘿蔔糕、糯米雞。', m:['mtr'], must:true},
-        {t:'09:15', h:'回飯店退房、寄放行李', p:'旺角搭港鐵回佐敦。退房時間是 12:00 前，先退房把行李寄在櫃檯，下午回來拿。', m:['mtr','walk']},
-        {t:'10:00', h:'Hashtag B 尖沙咀店排隊', p:'加拿芬道 49 號夏蕙樓地下 C 舖。招牌拿破崙焦糖千層撻有固定出爐時間（尖沙咀店約 10:30），每人限購 12 顆，6 個人分工排。', m:['mtr','walk'], must:true},
-        {t:'11:15', h:'尖沙咀海濱拍照', p:'白天再到星光大道、鐘樓拍一次對岸的港島天際線。', m:['walk']},
-        {t:'12:30', h:'午餐、逛海港城', p:'海港城、K11 Musea 一次逛完，其他伴手禮可以在這裡補齊。', m:['walk']},
-        {t:'15:00', h:'Bakehouse 尖沙咀店買蛋撻', p:'漢口道 44 號，只外帶。店家接受預約取貨，早上路過先預訂，下午直接拿。', m:['walk'], must:true},
-        {t:'15:45', h:'回飯店拿行李', p:'從漢口道走回佐敦約 15 分鐘，或搭港鐵一站。', m:['walk','mtr']},
-        {t:'16:15', h:'前往機場', p:'6 個人加行李，叫兩台的士直接到機場最省事（約 35 分鐘）；或的士到九龍站轉機場快線。依港鐵 2026 年公告，市區預辦登機只開放華航、國泰，長榮要到機場報到。', m:['taxi','aex']},
-        {t:'17:00', h:'機場一航廈報到', p:'蛋撻放隨身行李、盒子保持平放。過安檢後還有時間逛免稅店。', m:['air']},
-        {t:'19:40', h:'BR872 香港 → 桃園', p:'21:30 抵達桃園第二航廈，平安回家。', m:['air']}
+        {t:'07:30', h:'退房、寄放行李', p:'前一晚先把行李收好，早上起床直接拿下樓退房，行李寄在櫃檯，下午回來拿。', m:['walk']},
+        {t:'08:00', h:'倫敦大酒樓飲早茶', p:'旺角彌敦道 612 號好望角大廈，7:00 開門。老式大廳好拿 6 人圓桌。不吃海鮮的人注意燒賣、鴨腳扎、蘿蔔糕、糯米雞。', m:['mtr','walk'], must:true,
+          r:['電梯：佐敦站 B2 出口進站，往佐敦道這一側有升降機',
+             '搭荃灣綫往「荃灣」方向，2 站到旺角站',
+             '從 E2 出口（永隆銀行中心）出站，沿彌敦道往南走約 3–5 分鐘，到山東街口的好望角大廈',
+             '電梯：地面只是電梯大堂，搭大樓電梯上樓。2 樓是自己找位、可能要併桌；3 樓有接待處拿號碼牌，6 個人建議直接上 3 樓',
+             '旺角站的出口大多是樓梯或單向扶手電梯，需要升降機就跟站內「升降機 Lift」指示走']},
+        {t:'10:00', h:'Hashtag B 尖沙咀店', p:'加拿芬道 49 號夏蕙樓地下 C 舖。拿破崙焦糖千層撻約 10:30 出爐，每人限購 12 顆。早點到排在前面。', m:['mtr','walk'], must:true,
+          r:['09:40 左右從旺角站出發，搭荃灣綫往「中環」方向，3 站到尖沙咀站，不用回飯店',
+             '從 B2 出口出站，走約 3 分鐘到加拿芬道和厚福街口']},
+        {t:'11:15', h:'祥興記吃生煎包', p:'尖沙咀樂道 48 號地下，米其林必比登，09:00–21:00。店內沒有座位，在門口站著吃。不吃海鮮點「招牌」豬肉口味，避開鮮蝦、蟹粉。剛煎好湯汁很燙，先咬小口。', m:['walk'], must:true,
+          r:['從加拿芬道過彌敦道，往海港城方向走到樂道，約 5–8 分鐘，Google 地圖搜「祥興記 尖沙咀」']},
+        {t:'12:00', h:'逛海港城、吃午餐', p:'不排行程，逛街、補買伴手禮、吃午餐都在這一帶。', m:['walk'],
+          r:['樂道往西走到廣東道，就是海港城']},
+        {t:'14:30', h:'Bakehouse 尖沙咀店', p:'漢口道 44 號，只外帶。可以早上路過先預約，下午直接取貨。', m:['walk'], must:true,
+          r:['從海港城往東走到漢口道，約 5 分鐘']},
+        {t:'15:30', h:'回飯店拿行李', p:'提著蛋撻，搭港鐵或慢慢走回去都可以。', m:['mtr','walk'],
+          r:['電梯：尖沙咀站 A1 出口（九龍公園旁、彌敦道上）有升降機，提著蛋撻盒不用爬樓梯',
+             '搭荃灣綫往「荃灣」方向，1 站到佐敦站，B2 出口有升降機',
+             '走路：沿彌敦道往北約 15–20 分鐘']},
+        {t:'16:15', h:'計程車到機場', p:'6 個人加行李，分兩台計程車最省事，約 35–45 分鐘。長榮不能市區預辦登機，行李到機場再託運。', m:['taxi','bus'],
+          r:['請飯店櫃檯幫忙叫車，分兩台紅色計程車，跟司機說「機場一號客運大樓」',
+             '大件行李可能另收行李費，準備港幣現金比較保險',
+             '備案：城巴 A21 在彌敦道「寧波街」站上車往機場，約 60 分鐘，行李放下層行李架']},
+        {t:'19:40', h:'BR872 香港 → 桃園', p:'蛋撻放隨身行李、盒子平放。21:30 抵達桃園第二航廈。', m:['air']}
       ]}
   ];
 
@@ -565,6 +730,22 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
     tabsEl.appendChild(b);
   });
 
+  var UMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 8 0 0 1 18 0z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><path d="M12 12v6a2 2 0 0 0 4 0" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/><path d="M12 4V3" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></svg>';
+  function wxHtml(w){
+    if (!w) return '';
+    return '<div class="wx"><div class="wx-top">' + UMB + '<b class="wx-t">' + w.t + '</b>' +
+      '<span class="wx-r ' + w.c + '">降雨機會 ' + w.r + '</span><span class="wx-tip">' + w.tip + '</span></div>' +
+      '<p>' + w.s + '</p></div>';
+  }
+
+  function routeHtml(r){
+    if (!r || !r.length) return '';
+    return '<details class="route"><summary>怎麼去</summary><ol>' + r.map(function(x){
+      var lift = x.indexOf('電梯：') === 0;
+      return '<li>' + (lift ? '<span class="lift">電梯</span>' + esc(x.slice(3)) : esc(x)) + '</li>';
+    }).join('') + '</ol></details>';
+  }
+
   function render(d){
     var used = {};
     d.items.forEach(function(it){ (it.m||[]).forEach(function(k){ used[k] = 1; }); });
@@ -575,11 +756,13 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
       return '<li class="' + (it.must ? 'must' : '') + '">' +
         '<span class="time">' + esc(it.t) + '</span><span class="dot" aria-hidden="true"></span>' +
         '<div class="stop"><div class="stop-h"><h4>' + esc(it.h) + '</h4>' + (it.must ? '<span class="must-badge">必去</span>' : '') + '</div>' +
-        '<p>' + esc(it.p) + '</p>' + (tags ? '<div class="tags">' + tags + '</div>' : '') + '</div></li>';
+        '<p>' + esc(it.p) + '</p>' + (tags ? '<div class="tags">' + tags + '</div>' : '') + routeHtml(it.r) + '</div></li>';
     }).join('');
     return '<article class="card day-head"><div class="day-art">' + ART[d.art] + '</div>' +
-      '<div class="day-text"><span class="k">' + d.dow + '</span><h3>' + d.title + '</h3><p>' + d.note + '</p></div></article>' +
+      '<div class="day-text"><span class="k">' + d.dow + '</span><h3>' + d.title + '</h3><p>' + d.note + '</p>' + wxHtml(d.w) + '</div></article>' +
       (legend ? '<div class="legend" aria-label="今日交通方式">' + legend + '</div>' : '') +
+      '<p class="sub">天氣：香港天文台 12/8 發布的九天預報，出發前一天再確認一次。</p>' +
+      '<p class="route-tip">點每一站的「怎麼去」看搭哪條線、哪個出口。標<span class="lift">電梯</span>的是有升降機的出口，提行李時走這裡。</p>' +
       '<ol class="tl">' + list + '</ol>';
   }
 
@@ -598,6 +781,90 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
   else { try { var s = parseInt(localStorage.getItem('hk6-day'), 10); if (s >= 0 && s < 3) start = s; } catch(e){} }
   show(start, false);
 
+  /* ---------- 迪士尼地圖 ---------- */
+  var RIDES = [
+    {n:1, pop:1, x:200, y:72, name:'魔雪奇幻之旅', land:'魔雪奇緣世界', heat:'hot', wait:'全園排最久，常排 60–120 分鐘', when:'開園直衝，越晚排越久'},
+    {n:2, pop:4, x:258, y:200, name:'小熊維尼歷險之旅', land:'幻想世界', heat:'mid', wait:'常排 30 分鐘以上，11–16 點最多人', when:'玩完魔雪接著玩，趁中午前'},
+    {n:3, pop:6, x:214, y:176, name:'小小世界', land:'幻想世界', heat:'low', wait:'載客量大，排隊比較穩定', when:'跟維尼一起把幻想世界玩完'},
+    {n:4, pop:7, x:157, y:300, name:'森林河流之旅', land:'探險世界', heat:'low', wait:'通常排得不久', when:'午餐後，順路往左邊走'},
+    {n:5, pop:5, x:54, y:312, name:'迷離大宅', land:'迷離莊園', heat:'mid', wait:'14:30 後很多人去看巡遊，排隊會變短', when:'下午'},
+    {n:6, pop:3, x:342, y:252, name:'蟻俠與黃蜂女：擊戰特攻！', land:'明日世界', heat:'hot', wait:'熱門時段常超過 60 分鐘', when:'傍晚，比白天好排'},
+    {n:7, pop:2, x:342, y:334, name:'鐵甲奇俠飛行之旅', land:'明日世界', heat:'hot', wait:'熱門時段常超過 60 分鐘', when:'傍晚，玩完直接去城堡前等匯演'}
+  ];
+  var HEAT = {hot:'超熱門', mid:'熱門', low:'比較好排'};
+  var LANDS = [
+    {k:'main', name:'美國小鎮大街・城堡前', bx:300, by:418, shops:[
+      ['emporium','百貨店','園區最大的店，Duffy 系列、頭箍、衣服、零食最齊'],
+      ['center','大街精品店','服飾、飾品、家居擺設'],
+      ['duffy','小鎮影院：「我與DUFFY遊歷之旅」','Duffy 與好友商品'],
+      ['photo','小鎮沖印店','PhotoPass 照片'],
+      ['marty','馬迪小店','服飾、家居、徽章，跟沖印店相連'],
+      ['sundries','小鎮雜貨亭','頭箍、毛公仔、鑰匙扣'],
+      ['news','大街報攤','頭箍、毛公仔、鑰匙扣'],
+      ['theatre','大街劇院','服裝、毛公仔、鑰匙扣（官網沒寫位置，依店名放在大街）'],
+      ['castleview','城堡美景廊','頭箍、毛公仔、鑰匙扣'],
+      ['jewel','城堡珠寶店（周大福）','珠寶']]},
+    {k:'fantasy', name:'幻想世界', bx:266, by:234, shops:[
+      ['pooh','小熊維尼精品店','維尼商品、零食'],
+      ['merlin','梅林法寶店','家居擺設、文具、零食'],
+      ['portrait','梅林神奇影像','照片'],
+      ['bibbidi','童話藝坊－魔法化妝廳','公主造型與相關商品']]},
+    {k:'frozen', name:'魔雪奇緣世界', bx:134, by:92, shops:[
+      ['ticktock','滴答精品店','冰雪奇緣限定商品'],
+      ['nomad','遊牧小攤檔','冰雪奇緣商品，也有面部彩繪造型'],
+      ['aurora','極光糖果屋','糖果零食、雪寶餅乾罐'],
+      ['winter','冬日市集（聖誕限定）','應節小食、手工藝品']]},
+    {k:'tomorrow', name:'明日世界', bx:314, by:372, shops:[
+      ['stark','史達科技旗艦店','鐵甲奇俠、漫威商品'],
+      ['pavilion','科技館禮品店','漫威商品，在神盾局科技館大樓北翼'],
+      ['space','太空驛站','太空主題商品、星戰極速穿梭照片']]},
+    {k:'adventure', name:'探險世界', bx:128, by:372, shops:[
+      ['porter','布教授商店','探險主題商品、家居、文具']]},
+    {k:'mystic', name:'迷離莊園', bx:30, by:342, shops:[
+      ['archive','迷離珍藏店','迷離大宅相關商品']]},
+    {k:'grizzly', name:'灰熊山谷', bx:30, by:216, shops:[
+      ['bearcart','小灰熊禮品車','推車，毛公仔、鑰匙扣（依店名推測在灰熊山谷）']]},
+    {k:'toystory', name:'反斗奇兵大本營', bx:30, by:118, shops:[
+      ['andy','安仔玩具箱','反斗奇兵玩具，營業 12:00–19:30'],
+      ['engine','安仔火車頭','小商亭，可能沒開']]},
+    {k:'popup', name:'期間限定（位置看 App）', shops:[
+      ['collector','迪士尼「玩樂收藏家」市集','主題商品']]}
+  ];
+  (function(){
+    var pins = document.getElementById('dl-pins'), bags = document.getElementById('dl-bags');
+    if (!pins) return;
+    pins.innerHTML = RIDES.map(function(r){
+      return '<g><circle cx="'+r.x+'" cy="'+r.y+'" r="13" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>' +
+        '<text x="'+r.x+'" y="'+(r.y+5)+'" text-anchor="middle" font-size="14" fill="#3E3A39">'+r.n+'</text></g>';
+    }).join('');
+    bags.innerHTML = LANDS.filter(function(l){ return l.bx; }).map(function(l){
+      var x=l.bx, y=l.by;
+      return '<g><path d="M'+(x-11)+' '+(y-6)+' h22 l-2 18 h-18z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<path d="M'+(x-5)+' '+(y-6)+' v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#3E3A39" stroke-width="2"/>' +
+        '<text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="11" fill="#3E3A39">'+l.shops.length+'</text></g>';
+    }).join('');
+    document.getElementById('dl-rank').innerHTML = RIDES.map(function(r){
+      return '<li><span class="n">'+r.n+'</span><div><h4>'+r.name+'</h4><div class="meta">' +
+        '<span class="pill">'+r.land+'</span><span class="pill '+r.heat+'">'+HEAT[r.heat]+'・熱門度第 '+r.pop+' 名</span></div>' +
+        '<p>'+r.wait+'。建議：'+r.when+'。</p></div></li>';
+    }).join('');
+    var SKEY='hk6-shops', st={};
+    try { st = JSON.parse(localStorage.getItem(SKEY)||'{}')||{}; } catch(e){ st={}; }
+    var box = document.getElementById('dl-shops');
+    box.innerHTML = LANDS.map(function(l){
+      return '<div class="land"><h4>'+l.name+'<b>'+l.shops.length+' 間</b></h4><ul style="list-style:none;margin:0;padding:0">' +
+        l.shops.map(function(s){
+          return '<li><label class="chk" for="shop-'+s[0]+'"><input type="checkbox" id="shop-'+s[0]+'" data-s="'+s[0]+'"'+(st[s[0]]?' checked':'')+'>' +
+            '<span>'+s[1]+'<small>'+s[2]+'</small></span></label></li>';
+        }).join('') + '</ul></div>';
+    }).join('');
+    box.addEventListener('change', function(e){
+      var k = e.target.getAttribute('data-s'); if (!k) return;
+      st[k] = e.target.checked;
+      try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch(err){}
+    });
+  })();
+
   /* ---------- 待辦清單 ---------- */
   var TODO = [
     {g:'證件', items:[
@@ -606,14 +873,15 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
       ['insure','旅平險、不便險']]},
     {g:'票券與預約', items:[
       ['disney','迪士尼 12/12 門票＋入園預約','6 人一起訂，確認日期是週六'],
-      ['peak','山頂纜車網路購票','12/11 傍晚時段'],
       ['bakehouse','Bakehouse 尖沙咀店預約取貨','12/13 下午 15:00 左右取'],
       ['app','手機下載香港迪士尼 App']]},
     {g:'行李與裝備', items:[
       ['octopus','八達通（實體卡或手機錢包）'],
       ['esim','網卡或 eSIM'],
       ['plug','英式三孔轉接頭'],
-      ['jacket','薄外套（12 月約 15–21°C，晚上偏涼）'],
+      ['jacket','外套（天文台預報 16–23°C，第一天最涼）'],
+      ['umbrella','折疊傘（第一天降雨機會中等）'],
+      ['early','迪士尼提早入園證存在手機（12/12 早上 07:30 出門）'],
       ['bag','可放平的提袋，裝蛋撻盒上飛機']]},
     {g:'出發當天', items:[
       ['meet','05:00 桃園機場第二航廈集合'],
@@ -663,7 +931,10 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
         }
       });
     }, {rootMargin:'-45% 0px -50% 0px'});
-    ['flights','days','todo','stay'].forEach(function(id){ io.observe(document.getElementById(id)); });
+    ['flights','days','disney','todo','stay'].forEach(function(id){ io.observe(document.getElementById(id)); });
   }
 })();
 </script>
+
+</body>
+</html>
